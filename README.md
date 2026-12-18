@@ -1,86 +1,40 @@
-# CivicFix — Meerut Community Issue Reporting
+# 🏙️ CivicFix – Local Problem Reporting System
 
-A responsive Flask + MySQL CRUD application with Citizen and Admin roles.
+**Making our communities better, one report at a time.**
 
-## Features in this starter
-- Citizen registration and login
-- Password hashing
-- Create, read, edit and delete complaints
-- Citizens can edit/delete only their own Pending complaints
-- Admin dashboard, search and status filters
-- Admin status updates with a status-history audit trail
-- Optional complaint image upload (PNG/JPG/JPEG/WEBP, max 5 MB)
-- Responsive Bootstrap interface
+CivicFix is a community-driven civic issue reporting and management platform designed to help citizens report local problems and track their progress. Initially focused on Meerut, Uttar Pradesh, it aims to make civic problem reporting more organized, accessible, and transparent.
 
-## 1. Requirements
-- Python 3.10+
-- MySQL Server 8+
-- MySQL Workbench or MySQL command-line client
+## ✨ Features
 
-## 2. Create the database
-Run `schema.sql` in MySQL Workbench, or:
+### 👤 Citizen
+- Register and securely log in.
+- Report civic issues with descriptions, categories, locations, and photos.
+- View submitted complaints.
+- Track complaint status.
+- Edit or delete pending complaints.
 
-```bash
-mysql -u root -p < schema.sql
-```
+### 🛡️ Admin
+- Access a centralized complaint dashboard.
+- View and manage all reported issues.
+- Update complaint statuses.
+- Search and filter complaints.
+- Monitor overall complaint statistics.
 
-## 3. Configure environment
-Create a virtual environment:
+## 🛠️ Tech Stack
 
-```bash
-python -m venv venv
-```
+| Technology | Purpose |
+|---|---|
+| Python Flask | Backend |
+| MySQL | Database |
+| HTML5 & CSS3 | Frontend |
+| JavaScript | Interactivity |
+| Bootstrap 5 | Responsive UI |
+| Werkzeug | Password hashing |
 
-Activate it:
+## 📂 Project Structure
 
-Windows:
-```powershell
-venv\Scripts\activate
-```
-
-Linux/macOS:
-```bash
-source venv/bin/activate
-```
-
-Install packages:
-```bash
-pip install -r requirements.txt
-```
-
-Copy `.env.example` to `.env`, then set your MySQL password and a strong `SECRET_KEY`.
-
-Windows PowerShell:
-```powershell
-Copy-Item .env.example .env
-```
-
-Linux/macOS:
-```bash
-cp .env.example .env
-```
-
-Load `.env` by adding `from dotenv import load_dotenv; load_dotenv()` immediately after imports in `app.py`, or set the environment variables in your terminal. (The starter intentionally does not silently load environment files.)
-
-## 4. Create the first admin
-Register a normal account through the website, then promote it in MySQL:
-
-```sql
-USE civicfix;
-UPDATE users SET role='admin' WHERE email='your-email@example.com';
-```
-
-Do not expose public admin registration.
-
-## 5. Run
-```bash
-python app.py
-```
-Open http://127.0.0.1:5000
-
-## Project structure
 ```text
-civicfix/
+CivicFix/
 ├── app.py
 ├── schema.sql
 ├── requirements.txt
@@ -97,9 +51,102 @@ civicfix/
 │   ├── complaint_detail.html
 │   └── error.html
 └── static/
-    ├── css/style.css
+    ├── css/
+    │   └── style.css
     └── uploads/
 ```
 
-## Important production work still needed
-This is a local development foundation, not yet production-hardened. Before public deployment add CSRF protection (Flask-WTF), rate limiting, secure cookie settings, image content/MIME validation and randomized filenames, logging, database migrations, backups, HTTPS, and a production WSGI server. Add pagination before handling large complaint volumes.
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mayank5-cmd/CivicFix.git
+cd CivicFix
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux/macOS**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure MySQL
+
+Create the database using the provided SQL file:
+
+```bash
+mysql -u root -p < schema.sql
+```
+
+Configure your database credentials using the environment variables described in `.env.example`.
+
+### 5. Run the application
+
+```bash
+python app.py
+```
+
+Open your browser at:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 📌 Complaint Statuses
+
+- 🟡 **Pending** – Newly submitted complaint.
+- 🔵 **In Progress** – Complaint is being addressed.
+- 🟢 **Resolved** – Issue has been resolved.
+- 🔴 **Rejected** – Complaint has been rejected.
+
+## 🔮 Future Enhancements
+
+- Interactive map-based complaint locations.
+- Email and SMS notifications.
+- Complaint analytics and visual dashboards.
+- Department-wise complaint assignment.
+- Mobile-friendly Progressive Web App.
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome!
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Submit a pull request.
+
+## ⚠️ Disclaimer
+
+CivicFix is an independent community initiative and is not an official government platform. Submitting a complaint does not automatically notify municipal authorities or guarantee resolution.
+
+## 👨‍💻 Developer
+
+**Mayank Jaglan**
+
+GitHub: [@mayank5-cmd](https://github.com/mayank5-cmd)
+
+---
+
+⭐ If you find CivicFix useful, consider giving this repository a star!
+
+**CivicFix — Report. Track. Improve.**
