@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}My dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+ <div><span class="eyebrow">CITIZEN SPACE</span><h1 class="fw-bold mt-2">My reports</h1><p class="text-secondary mb-0">Keep track of the issues you've raised.</p></div>
+ <a href="{{ url_for('create_complaint') }}" class="btn btn-primary rounded-pill px-4">+ New report</a>
+</div>
+<div class="row g-3 mb-4">
+ {% for label,value in [('Total reports',complaints|length),('Pending',complaints|selectattr('status','equalto','Pending')|list|length),('Resolved',complaints|selectattr('status','equalto','Resolved')|list|length)] %}
+ <div class="col-4"><div class="stat-card"><div class="text-secondary small">{{ label }}</div><div class="fs-2 fw-bold">{{ value }}</div></div></div>
+ {% endfor %}
+</div>
+<div class="section-card">
+ {% if complaints %}
+ <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Report</th><th>Category</th><th>Location</th><th>Status</th><th></th></tr></thead><tbody>
+ {% for c in complaints %}<tr>
+ <td><div class="fw-semibold">#{{ c.id }} · {{ c.title }}</div><div class="text-secondary small">{{ c.created_at.strftime('%d %b %Y') }}</div></td>
+ <td>{{ c.category_name }}</td><td>{{ c.location }}</td><td><span class="status-pill status-{{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td>
+ <td><a class="btn btn-sm btn-outline-primary rounded-pill" href="{{ url_for('complaint_detail', complaint_id=c.id) }}">View</a></td>
+ </tr>{% endfor %}
+ </tbody></table></div>
+ {% else %}<div class="empty-state"><div class="fs-1">📝</div><h5 class="fw-bold mt-3">No reports yet</h5><p class="text-secondary">Your submitted community issues will appear here.</p><a class="btn btn-primary rounded-pill" href="{{ url_for('create_complaint') }}">Create your first report</a></div>{% endif %}
+</div>
+{% endblock %}

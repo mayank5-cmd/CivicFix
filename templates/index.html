@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}Report local problems{% endblock %}
+{% block content %}
+<section class="hero p-4 p-lg-5 mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="eyebrow">MEERUT · COMMUNITY REPORTING</span>
+      <h1 class="display-4 fw-bold mt-3">A better neighbourhood starts with <span class="accent">one report.</span></h1>
+      <p class="lead text-secondary mt-3">Spot a pothole, overflowing garbage, a broken streetlight or a water leak? Report it, follow its progress and help make your area better.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        {% if session.get('user_id') %}
+          <a class="btn btn-primary btn-lg rounded-pill px-4" href="{{ url_for('dashboard') }}">Open dashboard</a>
+        {% else %}
+          <a class="btn btn-primary btn-lg rounded-pill px-4" href="{{ url_for('register') }}">Report an issue</a>
+          <a class="btn btn-outline-dark btn-lg rounded-pill px-4" href="{{ url_for('login') }}">Sign in</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-card">
+        <div class="issue-icon">📍</div><div class="small text-secondary">YOUR COMMUNITY, YOUR VOICE</div>
+        <h3 class="fw-bold mt-2">See something that needs fixing?</h3>
+        <p class="text-secondary mb-0">Create a report in minutes. Keep the details clear so the right people can understand the issue.</p>
+        <div class="mini-status mt-4"><span class="status-dot"></span> Track updates from one place</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="row g-3 mb-5">
+  {% for icon, title, desc in [('🛣️','Road damage','Potholes and unsafe roads'),('🗑️','Garbage','Overflowing bins and waste'),('💡','Streetlights','Broken or non-working lights'),('💧','Water & drainage','Leaks and blocked drains')] %}
+  <div class="col-6 col-lg-3"><div class="feature-card h-100"><div class="fs-3">{{ icon }}</div><h6 class="fw-bold mt-3">{{ title }}</h6><p class="text-secondary small mb-0">{{ desc }}</p></div></div>
+  {% endfor %}
+</div>
+<div class="notice"><strong>Community initiative:</strong> CivicFix is an independent community reporting prototype. Submitting a report here does not automatically notify a municipal authority or guarantee official action.</div>
+{% endblock %}

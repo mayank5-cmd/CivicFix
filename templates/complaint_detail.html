@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Complaint #{{ complaint.id }}{% endblock %}
+{% block content %}
+<a class="text-decoration-none small" href="{{ url_for('admin_dashboard') if current_role == 'admin' else url_for('dashboard') }}">← Back</a>
+<div class="row g-4 mt-1">
+ <div class="col-lg-8"><div class="section-card p-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2"><span class="eyebrow">REPORT #{{ complaint.id }}</span><span class="status-pill status-{{ complaint.status|lower|replace(' ','-') }}">{{ complaint.status }}</span></div>
+  <h1 class="h2 fw-bold mt-3">{{ complaint.title }}</h1><p class="text-secondary">{{ complaint.category_name }} · {{ complaint.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+  <h6 class="fw-bold mt-4">Description</h6><p class="text-secondary">{{ complaint.description }}</p>
+  <h6 class="fw-bold mt-4">Location</h6><p class="text-secondary">📍 {{ complaint.location }}</p>
+  {% if complaint.image %}<img class="img-fluid rounded-4 mt-2" style="max-height:360px" src="{{ url_for('static', filename='uploads/' ~ complaint.image) }}" alt="Complaint evidence">{% endif %}
+  {% if current_role == 'admin' or (complaint.user_id == session.get('user_id') and complaint.status == 'Pending') %}
+  <div class="d-flex gap-2 mt-4"><a class="btn btn-outline-primary rounded-pill" href="{{ url_for('edit_complaint', complaint_id=complaint.id) }}">Edit</a>
+  <form method="post" action="{{ url_for('delete_complaint', complaint_id=complaint.id) }}" onsubmit="return confirm('Delete this complaint?')"><button class="btn btn-outline-danger rounded-pill">Delete</button></form></div>
+  {% endif %}
+ </div></div>
+ <div class="col-lg-4"><div class="section-card p-4"><h5 class="fw-bold">Status timeline</h5>
+ {% for h in history %}<div class="timeline-item"><div class="fw-semibold">{{ h.new_status }}</div><div class="text-secondary small">{{ h.created_at.strftime('%d %b %Y, %I:%M %p') }}{% if h.actor_name %} · {{ h.actor_name }}{% endif %}</div>{% if h.note %}<p class="small mt-1 mb-0">{{ h.note }}</p>{% endif %}</div>{% else %}<p class="text-secondary small">No updates yet.</p>{% endfor %}
+ {% if current_role == 'admin' %}<hr><h6 class="fw-bold">Update status</h6><form method="post" action="{{ url_for('update_status', complaint_id=complaint.id) }}"><select class="form-select mb-2" name="status">{% for s in ['Pending','In Progress','Resolved','Rejected'] %}<option {% if complaint.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><textarea class="form-control mb-2" rows="2" name="note" placeholder="Optional update note"></textarea><button class="btn btn-primary rounded-pill w-100">Save status</button></form>{% endif %}
+ </div></div>
+</div>{% endblock %}

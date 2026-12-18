@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ code }}{% endblock %}
+{% block content %}<div class="empty-state py-5"><div class="display-3 fw-bold text-primary">{{ code }}</div><h2 class="fw-bold mt-3">Something went wrong</h2><p class="text-secondary">{{ message }}</p><a class="btn btn-primary rounded-pill" href="{{ url_for('index') }}">Return home</a></div>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="mb-4"><span class="eyebrow">CIVICFIX CONTROL ROOM</span><h1 class="fw-bold mt-2">Admin dashboard</h1><p class="text-secondary mb-0">Review community reports and keep their status up to date.</p></div>
+<div class="row g-3 mb-4">
+ {% for label,value in [('All reports',stats.total or 0),('Pending',stats.pending or 0),('In progress',stats.in_progress or 0),('Resolved',stats.resolved or 0)] %}
+ <div class="col-6 col-lg-3"><div class="stat-card"><div class="text-secondary small">{{ label }}</div><div class="fs-2 fw-bold">{{ value }}</div></div></div>
+ {% endfor %}
+</div>
+<div class="section-card p-3 p-lg-4">
+ <form class="row g-2 mb-3"><div class="col-md-6"><input class="form-control" name="q" value="{{ search }}" placeholder="Search title, location or citizen"></div><div class="col-md-3"><select class="form-select" name="status"><option value="">All statuses</option>{% for s in ['Pending','In Progress','Resolved','Rejected'] %}<option {% if selected_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div><div class="col-md-3 d-flex gap-2"><button class="btn btn-primary rounded-pill flex-grow-1">Filter</button><a class="btn btn-outline-secondary rounded-pill" href="{{ url_for('admin_dashboard') }}">Reset</a></div></form>
+ {% if complaints %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID / Issue</th><th>Citizen</th><th>Category</th><th>Location</th><th>Status</th><th></th></tr></thead><tbody>
+ {% for c in complaints %}<tr><td><div class="fw-semibold">#{{ c.id }} · {{ c.title }}</div><div class="small text-secondary">{{ c.created_at.strftime('%d %b %Y') }}</div></td><td>{{ c.citizen_name }}</td><td>{{ c.category_name }}</td><td>{{ c.location }}</td><td><span class="status-pill status-{{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td><td><a class="btn btn-sm btn-outline-primary rounded-pill" href="{{ url_for('complaint_detail', complaint_id=c.id) }}">Review</a></td></tr>{% endfor %}
+ </tbody></table></div>{% else %}<div class="empty-state"><h5>No matching reports</h5><p class="text-secondary">Try changing your search or status filter.</p></div>{% endif %}
+</div>{% endblock %}
